@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VEXON — Play Strong. Play Long.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&family=Black+Ops+One&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">🏏 VEXON</div>
+  <div class="loader-tagline">Play Strong. Play Long.</div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<div id="scrollProgress"></div>
+<canvas id="particleCanvas"></canvas>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="side-text">VEXON — PLAY STRONG. PLAY LONG.</div>
+<div class="stars"></div>
+<div class="floating floating1">🏏</div>
+<div class="floating floating2">⚾</div>
+<div class="floating floating3">🏆</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#products" onclick="closeMobileMenu()">Products</a>
+  <a href="#features" onclick="closeMobileMenu()">Why Vexon</a>
+  <a href="#deals" onclick="closeMobileMenu()">Deals</a>
+  <a href="#tracking" onclick="closeMobileMenu()">Track Order</a>
+  <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <div style="display:flex;gap:16px;margin-top:16px;">
+    <button class="btn-primary" onclick="openLoginModal();closeMobileMenu()">Login</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">VEX<span>ON</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#features">Why Vexon</a></li>
+    <li><a href="#deals">Deals</a></li>
+    <li><a href="#tracking">Track Order</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div id="liveVisitors"><div class="dot"></div><span id="visitorCount">243</span> live</div>
+    <div class="search-wrap" style="position:relative;">
+      <input type="text" placeholder="Search products..." id="searchInput" oninput="handleSearch()" autocomplete="off">
+      <button onclick="filterProducts()">🔍</button>
+      <div id="searchSuggestions"></div>
+    </div>
+    <div id="authArea">
+      <button class="btn-outline" onclick="openLoginModal()" style="padding:8px 16px;font-size:12px;">Login</button>
+    </div>
+    <button class="wishlist-btn" onclick="toggleWishlist()" title="Wishlist">♡<span class="wishlist-count" id="wishlistCount" style="display:none;">0</span></button>
+    <button class="cart-btn ripple-container" onclick="toggleCart()">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag reveal delay-1">🏏 Official Sports Equipment</div>
+    <h1><span id="typingText"></span><span class="accent">PLAY STRONG.</span></h1>
+    <p class="reveal delay-2">India's most trusted cricket sports brand. Premium bats, stumps, and gear for champions at every level.</p>
+    <div class="hero-badge-row reveal delay-2">
+      <span class="hero-trust-badge">✅ Made in India</span>
+      <span class="hero-trust-badge">🚚 Free Ship ₹999+</span>
+      <span class="hero-trust-badge">⭐ 4.9 Rated</span>
+    </div>
+    <div class="hero-ctas reveal delay-3">
+      <a href="#products" class="btn-primary magnetic ripple-container">Shop Now →</a>
+      <a href="#features" class="btn-outline magnetic">Our Story</a>
+    </div>
+    <div class="hero-stats reveal delay-4">
+      <div class="stat">
+        <div class="stat-num counter" data-target="50000" data-suffix="K+">0</div>
+        <div class="stat-label">Happy Players</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num counter" data-target="12" data-suffix="+">0</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num counter" data-target="49" data-suffix="★" data-decimal="true">0</div>
+        <div class="stat-label">Avg Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image reveal-right">
+    <div class="ring-container">
+      <div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div>
+    </div>
+    <img src="WhatsApp_Image_2026-05-27_at_10_30_45_AM__1_.jpeg" alt="Vexon Cricket Set" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>🏏 PLAY STRONG</span><span>⚡ PLAY LONG</span><span>🏆 PREMIUM QUALITY</span>
+    <span>🚀 FREE SHIPPING ABOVE ₹999</span><span>🎯 SAFE FOR KIDS</span><span>💪 LIGHT WEIGHT & DURABLE</span>
+    <span>🏏 PLAY STRONG</span><span>⚡ PLAY LONG</span><span>🏆 PREMIUM QUALITY</span>
+    <span>🚀 FREE SHIPPING ABOVE ₹999</span><span>🎯 SAFE FOR KIDS</span><span>💪 LIGHT WEIGHT & DURABLE</span>
+  </div>
+</div>
+<div class="marquee-wrap-2">
+  <div class="marquee-inner-2">
+    <span>🏅 MADE IN INDIA</span><span>🌟 TRUSTED BY 50K+ PLAYERS</span><span>🎯 PRO GRADE EQUIPMENT</span>
+    <span>🏏 DOMINATOR SERIES</span><span>⚡ VX-700 PRO</span><span>🔥 LIMITED TIME DEALS</span>
+    <span>🏅 MADE IN INDIA</span><span>🌟 TRUSTED BY 50K+ PLAYERS</span><span>🎯 PRO GRADE EQUIPMENT</span>
+    <span>🏏 DOMINATOR SERIES</span><span>⚡ VX-700 PRO</span><span>🔥 LIMITED TIME DEALS</span>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT COUNTERS -->
+<section id="achievements">
+  <div class="section-label reveal">Our Impact</div>
+  <h2 class="section-title reveal">BY THE <span>NUMBERS</span></h2>
+  <div class="achievement-grid">
+    <div class="achievement-item reveal">
+      <span class="achievement-icon">🏏</span>
+      <span class="achievement-num counter" data-target="50000" data-suffix="K+">0</span>
+      <div class="achievement-label">Happy Players</div>
+    </div>
+    <div class="achievement-item reveal delay-1">
+      <span class="achievement-icon">🚚</span>
+      <span class="achievement-num counter" data-target="28" data-suffix=" States">0</span>
+      <div class="achievement-label">States Delivered</div>
+    </div>
+    <div class="achievement-item reveal delay-2">
+      <span class="achievement-icon">⭐</span>
+      <span class="achievement-num counter" data-target="99" data-suffix="%">0</span>
+      <div class="achievement-label">Satisfaction Rate</div>
+    </div>
+    <div class="achievement-item reveal delay-3" style="border-right:none;">
+      <span class="achievement-icon">🏆</span>
+      <span class="achievement-num counter" data-target="4" data-suffix=" Years">0</span>
+      <div class="achievement-label">Of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING PRODUCTS -->
+<section id="trending">
+  <div class="section-label reveal">What's Hot Right Now</div>
+  <h2 class="section-title reveal">TRENDING <span>PICKS</span></h2>
+  <div id="trendingGrid" style="display:flex;flex-direction:column;gap:12px;max-width:700px;"></div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label reveal">Our Collection</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+    <h2 class="section-title animated-gradient reveal" style="margin-bottom:0">SHOP <span>ALL GEAR</span></h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;" id="filterBtns">
+      <button class="btn-primary ripple-container" onclick="setFilter('all',this)" style="padding:8px 20px;font-size:12px;">All</button>
+      <button class="btn-outline" onclick="setFilter('bat',this)" style="padding:8px 20px;font-size:12px;">Bats</button>
+      <button class="btn-outline" onclick="setFilter('set',this)" style="padding:8px 20px;font-size:12px;">Complete Sets</button>
+    </div>
+  </div>
+  <br><br>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- AI RECOMMENDATIONS -->
+<section id="ai-recs">
+  <div class="ai-tag">🤖 AI Powered</div>
+  <h2 class="section-title reveal">RECOMMENDED <span>FOR YOU</span></h2>
+  <p style="color:rgba(255,255,255,.5);margin-bottom:32px;max-width:500px;">Based on what players like you are buying, our AI picks these for your game level.</p>
+  <div id="aiRecsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;"></div>
+</section>
+
+<!-- VIDEO PREVIEW -->
+<section id="video-section" style="background:#0d0d0d;">
+  <div class="section-label reveal">See It In Action</div>
+  <h2 class="section-title reveal">PRODUCT <span>VIDEOS</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;" id="videoGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" style="background:#080808;">
+  <div class="section-label reveal">Why Choose Vexon</div>
+  <h2 class="section-title reveal">BUILT FOR <span>CHAMPIONS</span></h2>
+  <div class="features-grid">
+    <div class="feature-block"><span class="feature-icon">🛡️</span><h3>Premium Quality</h3><p>Every product passes rigorous quality checks before reaching your hands.</p></div>
+    <div class="feature-block"><span class="feature-icon">🪶</span><h3>Light Weight</h3><p>Engineered to be light yet durable for maximum performance on the field.</p></div>
+    <div class="feature-block"><span class="feature-icon">🧱</span><h3>Tough Plastic</h3><p>Strong ABS-grade materials that withstand intense daily play without breaking.</p></div>
+    <div class="feature-block"><span class="feature-icon">👦</span><h3>Safe for Kids</h3><p>Specially designed with child safety standards so parents can play worry-free.</p></div>
+    <div class="feature-block"><span class="feature-icon">🚚</span><h3>Fast Delivery</h3><p>Orders dispatched within 24 hrs. Free shipping on orders above ₹999.</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SLIDER -->
+<section id="testimonials">
+  <div class="section-label reveal">Player Stories</div>
+  <h2 class="section-title reveal">WHAT <span>CHAMPIONS SAY</span></h2>
+  <div class="testimonial-slider">
+    <div class="testimonial-track" id="testimonialTrack">
+      <!-- Slides injected by JS -->
+    </div>
+  </div>
+  <div class="slider-controls">
+    <button class="slider-btn" onclick="prevSlide()">←</button>
+    <div class="slider-dots" id="sliderDots"></div>
+    <button class="slider-btn" onclick="nextSlide()">→</button>
+  </div>
+</section>
+
+<!-- DEALS BANNER -->
+<section id="deals">
+  <div class="push-bar reveal">
+    <span style="font-size:24px;">🔔</span>
+    <p>Get notified about exclusive deals and new product launches!</p>
+    <button class="btn-primary ripple-container" onclick="requestPushNotification()" style="padding:10px 20px;font-size:13px;white-space:nowrap;">Enable Alerts</button>
+  </div>
+  <div class="promo-banner">
+    <div>
+      <div class="promo-tag">🔥 Limited Time Offer</div>
+      <h2>DOMINATOR FULL<br>CRICKET SET</h2>
+      <p>Our best-selling complete cricket set with bat, stumps, ball & carry bag. Everything you need to dominate the pitch.</p>
+      <br>
+      <button class="btn-primary ripple-container" onclick="addToCartById('dominator-set')">Add to Cart — ₹1,299</button>
+    </div>
+    <div class="promo-price-tag">
+      <div class="off">30%</div>
+      <div class="off-label">OFF Today</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER TRACKING -->
+<section id="tracking" style="background:#0d0d0d;">
+  <div class="section-label reveal">Real-Time Updates</div>
+  <h2 class="section-title reveal">TRACK YOUR <span>ORDER</span></h2>
+  <div class="tracking-form">
+    <input type="text" id="trackingInput" placeholder="Enter Order ID (e.g. VX-2026-1234)" >
+    <button class="btn-primary ripple-container" onclick="trackOrder()">Track Now</button>
+  </div>
+  <div class="tracking-result" id="trackingResult">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div><div style="font-size:12px;color:var(--lime);letter-spacing:2px;text-transform:uppercase;">Order ID</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;" id="trackOrderId"></div></div>
+      <div><div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;">Est. Delivery</div><div style="font-weight:700;" id="trackETA"></div></div>
+      <div><div style="font-size:12px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;">Status</div><div id="trackStatusBadge"></div></div>
+    </div>
+    <div class="tracking-steps" id="trackingSteps"></div>
+    <div style="margin-top:32px;padding:20px;background:rgba(143,224,26,.05);border-radius:8px;border:1px solid rgba(143,224,26,.1);" id="trackMsg"></div>
+  </div>
+</section>
+
+<!-- PLAYER GALLERY -->
+<section id="gallery">
+  <div class="section-label reveal">Community</div>
+  <h2 class="section-title reveal">PLAYER <span>GALLERY</span></h2>
+  <p style="color:rgba(255,255,255,.5);margin-bottom:28px;">Real Vexon players. Real moments. Tag us #VexonPlays</p>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- CRICKET TIPS BLOG -->
+<section id="blog">
+  <div class="section-label reveal">Cricket Knowledge</div>
+  <h2 class="section-title reveal">TIPS &amp; <span>TRICKS</span></h2>
+  <div class="blog-grid" id="blogGrid"></div>
+</section>
+
+<!-- INSTAGRAM SECTION -->
+<section style="background:#080808;padding:60px 5%;">
+  <div class="section-label">Follow Us</div>
+  <h2 class="section-title">INSTAGRAM <span>FEED</span></h2>
+  <p style="color:rgba(255,255,255,.4);margin-bottom:24px;">@vexon_sports · Follow for daily cricket inspiration</p>
+  <div class="instagram-grid" id="instaGrid"></div>
+  <div style="text-align:center;margin-top:24px;">
+    <a href="https://instagram.com" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:8px;">📸 Follow on Instagram</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:#0a0a0a;">
+  <div class="section-label reveal">Customer Voices</div>
+  <h2 class="section-title animated-gradient reveal">REVIEWS &amp; <span>FEEDBACK</span></h2>
+  <div class="reviews-layout">
+    <div class="review-form-card reveal-left">
+      <h3>Share Your <span style="color:var(--lime)">Experience</span></h3>
+      <p>Played with Vexon gear? Let the world know!</p>
+      <div class="review-form-fields">
+        <input type="text" id="rv-name" placeholder="Your Name" maxlength="60">
+        <div class="star-selector">
+          <label>Your Rating</label>
+          <div class="stars-input" id="starsInput">
+            <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+          </div>
+        </div>
+        <textarea id="rv-text" rows="4" placeholder="Tell us about your experience…"></textarea>
+        <button class="btn-primary ripple-container" onclick="submitReview()">Post Review ✦</button>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="avg-rating-bar" id="avgRatingBar" style="display:none;">
+        <div class="avg-big" id="avgScore">5.0</div>
+        <div class="avg-detail">
+          <div class="avg-stars" id="avgStars">★★★★★</div>
+          <div class="avg-sub" id="avgLabel">Based on 0 reviews</div>
+        </div>
+      </div>
+      <div class="reviews-list-header">
+        <h3>What Players Say</h3>
+        <span class="review-count-badge" id="reviewCountBadge">0 Reviews</span>
+      </div>
+      <div class="reviews-list" id="reviewsList">
+        <div style="text-align:center;padding:40px;color:rgba(255,255,255,.2);" id="noReviewsMsg"><div style="font-size:40px;margin-bottom:12px;">🏏</div><p>Be the first to review!</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div id="map-section">
+  <div class="section-label">Find Us</div>
+  <h2 class="section-title" style="margin-bottom:20px;">OUR <span>LOCATION</span></h2>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112093.28937085219!2d77.62396645!3d28.9844675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390c65a0b36e7a31%3A0x9c67bdb59f9be5cc!2sMeerut%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1716000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;filter:invert(.85) hue-rotate(180deg);" allowfullscreen loading="lazy"></iframe>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="background:#0d0d0d;">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">CONTACT <span>US</span></h2>
+  <div class="contact-grid">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <p style="color:rgba(255,255,255,.45);margin-bottom:8px;font-size:15px;line-height:1.7;">Have questions or want to place a bulk order? We reply within 24 hours.</p>
+      <div class="contact-info-item">
+        <div class="contact-icon">📧</div>
+        <div><div style="font-size:11px;color:var(--lime);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:4px;">Email</div><div style="font-size:15px;">sharmak3732@gmail.com</div></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📱</div>
+        <div><div style="font-size:11px;color:var(--lime);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:4px;">WhatsApp</div><div style="font-size:15px;">+91 9997181941</div></div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div><div style="font-size:11px;color:var(--lime);letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:4px;">Location</div><div style="font-size:15px;">Meerut, Uttar Pradesh, India</div></div>
+      </div>
+      <div class="push-bar reveal">
+        <div class="push-icon">🔔</div>
+        <p>Get notified about exclusive deals & new arrivals!</p>
+        <button class="btn-primary ripple-container" onclick="requestPushNotification()" style="padding:10px 20px;font-size:12px;white-space:nowrap;">Enable</button>
+      </div>
+    </div>
+    <div class="contact-form-card">
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;margin-bottom:20px;">Send a <span style="color:var(--lime)">Message</span></h3>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <input type="text" id="name" placeholder="Your Name" class="modal-input">
+        <input type="email" id="email" placeholder="Email Address" class="modal-input">
+        <input type="tel" id="phone" placeholder="Phone Number" class="modal-input">
+        <textarea id="message" rows="4" placeholder="Your message..." class="modal-input" style="resize:vertical;"></textarea>
+        <button class="btn-primary ripple-container" onclick="sendMail()" style="width:100%;">Send Message ✈️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">VEX<span>ON</span></span>
+      <p>Play Strong. Play Long. India's premier cricket sports equipment brand trusted by 50,000+ players.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="https://instagram.com" target="_blank" title="Instagram">📸</a>
+        <a class="social-btn" href="https://wa.me/919997181941" target="_blank" title="WhatsApp">💬</a>
+        <a class="social-btn" href="mailto:sharmak3732@gmail.com" title="Email">📧</a>
+        <a class="social-btn" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Products</h4><ul><li><a href="#products">Cricket Bats</a></li><li><a href="#products">Stumps & Sets</a></li><li><a href="#products">Tennis Balls</a></li><li><a href="#products">Accessories</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#features">About Us</a></li><li><a href="#blog">Cricket Tips</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#reviews">Reviews</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#tracking">Track Order</a></li><li><a href="#contact">Returns</a></li><li><a href="#contact">Warranty</a></li><li><a href="#contact">FAQ</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Vexon Sports. All rights reserved. Made with ❤️ in India.</p>
+    <div class="footer-tagline">Play Strong. Play Long.</div>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div class="qv-overlay" id="qvOverlay" onclick="closeQV(event)">
+  <div class="qv-box" onclick="event.stopPropagation()">
+    <button class="qv-close" onclick="document.getElementById('qvOverlay').classList.remove('open')">✕</button>
+    <div class="qv-left">
+      <img class="qv-img" id="qvImg" src="" alt="Product">
+    </div>
+    <div class="qv-right">
+      <div class="qv-badge-row" id="qvBadges"></div>
+      <div class="qv-brand" id="qvBrand"></div>
+      <div class="qv-name" id="qvName"></div>
+      <div class="qv-desc" id="qvDesc"></div>
+      <div class="qv-features" id="qvFeatures"></div>
+      <div class="qv-price-row">
+        <div class="qv-price" id="qvPrice"></div>
+        <div class="qv-original" id="qvOriginal"></div>
+      </div>
+      <div class="qv-save" id="qvSave"></div>
+      <div class="qv-actions">
+        <button class="qv-add-btn ripple-container" id="qvAddBtn">+ Add to Cart</button>
+        <button class="qv-shop-btn ripple-container" id="qvShopBtn">🛍 Shop Now</button>
+      </div>
+      <div class="qv-trust">
+        <div class="qv-trust-item"><span>🚚</span><span>Free ship ₹999+</span></div>
+        <div class="qv-trust-item"><span>🔒</span><span>Secure</span></div>
+        <div class="qv-trust-item"><span>🔄</span><span>7-day returns</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>🛒 Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><div class="cart-empty"><div class="empty-icon">🏏</div><p>No items yet. Start shopping!</p></div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+    <p style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Choose Payment Method</p>
+    <button class="checkout-btn ripple-container" onclick="cartPayWhatsApp()" style="background:linear-gradient(135deg,#075e54,#128c7e);"><span style="font-size:20px;">💬</span><div style="text-align:left;"><div style="font-size:13px;font-weight:800;">Pay via WhatsApp</div><div style="font-size:10px;opacity:.7;font-weight:400;">UPI / Cash — confirm on chat</div></div></button>
+    <button class="checkout-btn ripple-container" onclick="cartPayUPI()" style="background:linear-gradient(135deg,#1a237e,#283593);"><span style="font-size:20px;">📲</span><div style="text-align:left;"><div style="font-size:13px;font-weight:800;">Pay via UPI</div><div style="font-size:10px;opacity:.7;font-weight:400;">GPay · PhonePe · Paytm · BHIM</div></div></button>
+    <button class="checkout-btn ripple-container" onclick="cartPayCOD()" style="background:#1e1e1e;border:1px solid rgba(255,255,255,.12);"><span style="font-size:20px;">💵</span><div style="text-align:left;"><div style="font-size:13px;font-weight:800;">Cash on Delivery</div><div style="font-size:10px;opacity:.7;font-weight:400;">Pay when your order arrives</div></div></button>
+    <p class="free-ship-note">🚚 Free shipping above ₹999 · 🔒 Secure</p>
+  </div>
+</div>
+
+<!-- WISHLIST -->
+<div class="wishlist-overlay" id="wishlistOverlay" onclick="toggleWishlist()"></div>
+<div class="wishlist-sidebar" id="wishlistSidebar">
+  <div class="wishlist-header">
+    <h3>♥ Wishlist <span class="wl-count-badge" id="wlCountBadge" style="display:none;">0</span></h3>
+    <button class="close-wishlist" onclick="toggleWishlist()">✕</button>
+  </div>
+  <div class="wishlist-items" id="wishlistItems">
+    <div class="wishlist-empty-state" id="wishlistEmpty">
+      <div class="wishlist-empty-icon">♡</div>
+      <div class="wishlist-empty-title">Your Wishlist is Empty</div>
+      <div class="wishlist-empty-sub">Tap the ♡ on any product to save it here for later!</div>
+    </div>
+  </div>
+  <div class="wishlist-footer" id="wishlistFooter" style="display:none;">
+    <div class="wl-footer-stats">
+      <span class="wl-footer-count" id="wlFooterCount">0 items saved</span>
+      <span class="wl-footer-total" id="wlFooterTotal">₹0</span>
+    </div>
+    <button class="wl-add-all-btn" onclick="addAllWishlistToCart()">🛒 Add All to Cart</button>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeLoginModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button onclick="closeModal('loginModal')" style="position:absolute;top:16px;right:16px;background:none;border:1px solid var(--border);color:#fff;width:34px;height:34px;border-radius:6px;font-size:18px;cursor:pointer;">✕</button>
+    <h2 id="authTitle">Welcome Back</h2>
+    <p id="authSubtitle">Login to track orders, save wishlist & more.</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchAuthTab('login')">Login</button>
+      <button class="modal-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+    <div id="authForm">
+      <input type="email" class="modal-input" id="authEmail" placeholder="Email Address">
+      <input type="password" class="modal-input" id="authPassword" placeholder="Password">
+      <div id="signupExtra" style="display:none;">
+        <input type="text" class="modal-input" id="authName" placeholder="Full Name" style="margin-bottom:12px;">
+        <input type="tel" class="modal-input" id="authPhone" placeholder="Phone Number">
+      </div>
+      <button class="btn-primary ripple-container" style="width:100%;margin-top:8px;" onclick="handleAuth()">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="admin-overlay" id="adminDashboard">
+  <div class="admin-header">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;">🏏 VEXON <span style="color:var(--lime)">ADMIN</span></div>
+    <div style="display:flex;gap:12px;">
+      <span style="font-size:13px;color:rgba(255,255,255,.5);">Logged in as Admin</span>
+      <button class="btn-outline" onclick="closeAdmin()" style="padding:6px 16px;font-size:12px;">Close</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-nav">
+      <div class="admin-nav-item active" onclick="showAdminTab('overview')">📊 Overview</div>
+      <div class="admin-nav-item" onclick="showAdminTab('orders')">📦 Orders</div>
+      <div class="admin-nav-item" onclick="showAdminTab('products')">🏏 Products</div>
+      <div class="admin-nav-item" onclick="showAdminTab('reviews')">⭐ Reviews</div>
+    </div>
+    <div class="admin-content" id="adminContent"></div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal" onclick="closeVideoModal(event)">
+  <div class="video-box" onclick="event.stopPropagation()">
+    <button onclick="document.getElementById('videoModal').classList.remove('open')" style="position:absolute;top:12px;right:12px;background:none;border:1px solid var(--border);color:#fff;width:34px;height:34px;border-radius:6px;font-size:18px;cursor:pointer;">✕</button>
+    <div class="video-placeholder">
+      <div style="font-size:64px;" id="videoEmoji">🏏</div>
+      <div class="play-icon">▶</div>
+      <p style="color:rgba(255,255,255,.4);font-size:13px;">Video preview — tap play to watch</p>
+    </div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;" id="videoTitle">Product Video</div>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-toggle" onclick="toggleChat()" id="chatToggle" style="position:fixed;bottom:24px;right:24px;z-index:1500;">💬<span class="chat-badge" id="chatBadge">1</span></button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header-bar">
+    <div class="chat-avatar">🏏</div>
+    <div><div class="chat-name">Vexon Support</div><div class="chat-status">🟢 Online · Replies in minutes</div></div>
+    <button onclick="toggleChat()" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:20px;cursor:pointer;margin-left:auto;">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-input-wrap">
+    <input type="text" id="chatInput" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendChatMsg()">
+    <button onclick="sendChatMsg()">➤</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3" preload="none"></audio>
+
+<script src="app.js"></script>
+</body>
+</html>
